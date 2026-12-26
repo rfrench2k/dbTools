@@ -75,7 +75,7 @@ try {
 
 $dbHost = $envConfig.host
 $user = $envConfig.user
-$password = $envConfig.password
+$password = [Environment]::GetEnvironmentVariable($envConfig.passwordSetting, 'Machine')   # the password is a Windows setting, named in ib-config.json (never in a file)
 
 $hostReachable = $null
 if ($dbHost) {

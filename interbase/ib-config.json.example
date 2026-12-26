@@ -8,12 +8,12 @@
                          "prod":  {
                                       "host":  "your-prod-host",
                                       "user":  "SYSDBA",
-                                      "password":  "your_password"
+                                      "passwordSetting":  "NAME_OF_THE_WINDOWS_SETTING"
                                   },
                          "test":  {
                                       "host":  "localhost",
                                       "user":  "SYSDBA",
-                                      "password":  "your_password"
+                                      "passwordSetting":  "NAME_OF_THE_WINDOWS_SETTING"
                                   }
                      },
     "databases":  [

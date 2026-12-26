@@ -30,6 +30,9 @@ if (-not $db) {
 
 $prod = $config.environments.prod
 $test = $config.environments.test
+# The passwords are Windows settings, named in ib-config.json (never in a file).
+$prodPassword = [Environment]::GetEnvironmentVariable($prod.passwordSetting, 'Machine')
+$testPassword = [Environment]::GetEnvironmentVariable($test.passwordSetting, 'Machine')
 $backupDir = $config.backupDir
 
 $gbakPath = Resolve-Tool -ConfiguredPath $config.tools.gbak -ToolName 'gbak.exe'
@@ -130,7 +133,7 @@ try {
     $backupArgs = @(
         '-b','-t',
         '-user', $prod.user,
-        '-password', $prod.password,
+        '-password', $prodPassword,
         "$($prod.host)`:$($db.prodPath)",
         $backupFile
     )
@@ -142,7 +145,7 @@ try {
         $shutArgs = @(
             '-shut','-force','0',
             '-user', $test.user,
-            '-password', $test.password,
+            '-password', $testPassword,
             "$($test.host)`:$($db.testPath)"
         )
         Run-Cmd $gfixPath @shutArgs
@@ -153,7 +156,7 @@ try {
     $restoreArgs = @(
         '-c','-replace_database',
         '-user', $test.user,
-        '-password', $test.password,
+        '-password', $testPassword,
         $backupFile,
         "$($test.host)`:$($db.testPath)"
     )
@@ -164,7 +167,7 @@ try {
     $onlineArgs = @(
         '-online',
         '-user', $test.user,
-        '-password', $test.password,
+        '-password', $testPassword,
         "$($test.host)`:$($db.testPath)"
     )
     Run-Cmd $gfixPath @onlineArgs

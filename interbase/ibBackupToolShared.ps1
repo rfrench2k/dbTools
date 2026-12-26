@@ -41,7 +41,9 @@ function Run-Cmd {
     if (-not $Arguments -or ($Arguments | Where-Object { $_ -eq $null -or $_ -eq '' })) {
         throw "Argument list for $Exe contains null or empty values."
     }
-    $cmdLine = "$Exe " + ($Arguments -join ' ')
+    # The log and the error text never hold the password: the value after -password is hidden.
+    $shown = for ($i = 0; $i -lt $Arguments.Count; $i++) { if ($i -gt 0 -and $Arguments[$i - 1] -eq '-password') { '***' } else { $Arguments[$i] } }
+    $cmdLine = "$Exe " + ($shown -join ' ')
     Write-Log ">> $cmdLine"
     $proc = Start-Process -FilePath $Exe -ArgumentList $Arguments -Wait -PassThru -NoNewWindow
     if ($proc.ExitCode -ne 0) {
